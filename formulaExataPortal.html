@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fórmula Exata | Portal de Orçamentos</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --surface: rgba(255, 255, 255, 0.94);
+        --surface-2: #eef3f9;
+        --surface-3: #e8eef8;
+        --text: #1f2937;
+        --muted: #64748b;
+        --primary: #2f6fed;
+        --primary-2: #1f54c8;
+        --accent: #16a34a;
+        --danger: #dc2626;
+        --warning: #d97706;
+        --border: #d9e2ef;
+        --shadow: 0 18px 40px rgba(31, 41, 55, 0.08);
+        --radius: 22px;
+        --radius-sm: 14px;
+        --max: 1180px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(47, 111, 237, 0.1),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at top right,
+            rgba(22, 163, 74, 0.08),
+            transparent 24%
+          ),
+          linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+        line-height: 1.5;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      .container {
+        width: min(calc(100% - 32px), var(--max));
+        margin: 0 auto;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        backdrop-filter: blur(12px);
+        background: rgba(244, 247, 251, 0.82);
+        border-bottom: 1px solid rgba(217, 226, 239, 0.85);
+      }
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 800;
+      }
+      .brand-mark {
+        width: 48px;
+        height: 48px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, var(--primary), #7c3aed);
+        box-shadow: 0 10px 22px rgba(47, 111, 237, 0.24);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-size: 22px;
+        flex: 0 0 auto;
+      }
+      .brand small {
+        display: block;
+        color: var(--muted);
+        font-weight: 400;
+        margin-top: 2px;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav a {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid var(--border);
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .nav a:hover {
+        border-color: var(--primary);
+        color: var(--primary-2);
+      }
+      .hero {
+        padding: 34px 0 18px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+        align-items: stretch;
+      }
+      .card,
+      .panel,
+      .login-panel,
+      .status-panel,
+      .section-card {
+        background: var(--surface);
+        border: 1px solid rgba(217, 226, 239, 0.94);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .hero-main {
+        padding: 32px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(47, 111, 237, 0.1);
+        color: var(--primary-2);
+        font-weight: 800;
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        line-height: 1.1;
+      }
+      h1 {
+        font-size: clamp(34px, 4vw, 56px);
+        margin-bottom: 14px;
+      }
+      h2 {
+        font-size: clamp(24px, 2.4vw, 36px);
+        margin-bottom: 12px;
+      }
+      h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+      h4 {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .hero-actions,
+      .row-actions,
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 18px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        font-weight: 800;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s ease;
+        white-space: nowrap;
+        background: none;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), #5b8ef6);
+        color: white;
+        box-shadow: 0 12px 24px rgba(47, 111, 237, 0.24);
+      }
+      .btn-secondary {
+        background: white;
+        border-color: var(--border);
+        color: var(--text);
+      }
+      .btn-soft {
+        background: #edf4ff;
+        color: var(--primary-2);
+        border-color: #d6e3fb;
+      }
+      .btn-danger {
+        background: #fff1f2;
+        color: var(--danger);
+        border-color: #fecdd3;
+      }
+      .hero-side {
+        display: grid;
+        gap: 16px;
+      }
+      .status-panel {
+        padding: 18px;
+        display: grid;
+        gap: 14px;
+      }
+      .status-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--surface-2);
+        border-radius: 16px;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+      }
+      .status-row strong {
+        display: block;
+        font-size: 15px;
+      }
+      .badge,
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .badge.ok,
+      .chip.ok {
+        background: #ecfdf5;
+        color: #15803d;
+      }
+      .badge.info,
+      .chip.info {
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+      .badge.warn,
+      .chip.warn {
+        background: #fff7ed;
+        color: #c2410c;
+      }
+      .badge.danger,
+      .chip.danger {
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+      .section {
+        padding: 16px 0 4px;
+      }
+      .section-card {
+        padding: 28px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 6px 10px;
+        background: rgba(22, 163, 74, 0.1);
+        color: #166534;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 16px;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .item {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+      }
+      .kpi {
+        padding: 18px;
+        border-radius: 18px;
+        background: linear-gradient(180deg, #fff, #f8fbff);
+        border: 1px solid var(--border);
+      }
+      .kpi strong {
+        display: block;
+        font-size: 28px;
+        margin-bottom: 4px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .tabs span {
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: white;
+        font-weight: 800;
+        font-size: 14px;
+      }
+      .tabs span.active {
+        background: linear-gradient(135deg, var(--primary), #5b8ef6);
+        color: white;
+        border-color: transparent;
+      }
+      .form {
+        display: grid;
+        gap: 14px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: white;
+        border-radius: 14px;
+        padding: 13px 14px;
+        color: var(--text);
+        outline: none;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.1);
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .login-shell {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .login-panel {
+        padding: 20px;
+      }
+      .login-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+      }
+      .lock {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: #eff6ff;
+        color: var(--primary-2);
+        font-size: 20px;
+        flex: 0 0 auto;
+      }
+      .remember-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .remember-row label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+      }
+      .remember-row input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+      }
+      .forgot-link {
+        color: var(--primary-2);
+        font-weight: 800;
+      }
+      .preview-box {
+        border: 1px dashed #cbd5e1;
+        border-radius: 18px;
+        background: linear-gradient(
+          135deg,
+          rgba(241, 245, 249, 0.72),
+          rgba(255, 255, 255, 0.94)
+        );
+        padding: 18px;
+        min-height: 200px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        overflow: hidden;
+      }
+      .preview-image {
+        width: 100%;
+        max-width: 320px;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        display: none;
+      }
+      .preview-placeholder {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: white;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 860px;
+      }
+      th,
+      td {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+        font-size: 14px;
+      }
+      th {
+        background: #f8fbff;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--muted);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 12px;
+        font-weight: 800;
+        margin-right: 8px;
+        margin-bottom: 8px;
+      }
+      .tag.green {
+        background: #ecfdf5;
+        color: #15803d;
+      }
+      .tag.orange {
+        background: #fff7ed;
+        color: #c2410c;
+      }
+      .tag.red {
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+      .checklist {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .check {
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: white;
+        border: 1px solid var(--border);
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .check input {
+        margin-top: 4px;
+        transform: scale(1.1);
+      }
+      .check strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .faq details {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+      .faq details + details {
+        margin-top: 12px;
+      }
+      .faq summary {
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .faq p {
+        margin-top: 10px;
+        color: var(--muted);
+      }
+      .screen-box {
+        border: 2px dashed #cbd5e1;
+        border-radius: 18px;
+        background: linear-gradient(
+          135deg,
+          rgba(241, 245, 249, 0.65),
+          rgba(255, 255, 255, 0.9)
+        );
+        padding: 18px;
+        color: var(--muted);
+        font-size: 14px;
+        min-height: 112px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .floating-panel {
+        padding: 18px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.96),
+          rgba(240, 246, 255, 0.92)
+        );
+        border: 1px solid rgba(217, 226, 239, 0.94);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .footer {
+        padding: 24px 0 36px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.48);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        z-index: 50;
+      }
+      .modal.show {
+        display: flex;
+      }
+      .modal-card {
+        width: min(100%, 540px);
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 30px 70px rgba(15, 23, 42, 0.25);
+        border: 1px solid var(--border);
+        padding: 24px;
+      }
+      .modal-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      .close {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: #f1f5f9;
+        font-weight: 900;
+        color: var(--muted);
+        cursor: pointer;
+        border: 0;
+      }
+      .mini-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .mini-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: #f8fbff;
+        border: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+      .soft-list {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding-left: 18px;
+      }
+      .timeline {
+        display: grid;
+        gap: 12px;
+      }
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 12px;
+        align-items: start;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        background: white;
+        border-radius: 16px;
+      }
+      .timeline-item strong {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .requests-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .searchbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .searchbar input {
+        min-width: 240px;
+        flex: 1 1 240px;
+      }
+      .request-list {
+        display: grid;
+        gap: 12px;
+      }
+      .request-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+      }
+      .request-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .request-meta {
+        display: grid;
+        gap: 4px;
+      }
+      .request-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .muted-box {
+        border: 1px dashed #cbd5e1;
+        background: #f8fbff;
+        border-radius: 16px;
+        padding: 14px 16px;
+        color: var(--muted);
+      }
+      .toast {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        background: #111827;
+        color: white;
+        padding: 14px 16px;
+        border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: 0.25s ease;
+        z-index: 60;
+        max-width: min(92vw, 360px);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .pill-bar {
+        height: 10px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+      .pill-bar > span {
+        display: block;
+        height: 100%;
+        width: 72%;
+        background: linear-gradient(135deg, var(--primary), #5b8ef6);
+        border-radius: 999px;
+      }
+      .requests-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 16px;
+      }
+      .account-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .avatar {
+        width: 54px;
+        height: 54px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--primary), #7c3aed);
+        color: white;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 20px;
+        box-shadow: 0 10px 22px rgba(47, 111, 237, 0.24);
+      }
+      .hero-banner {
+        background: linear-gradient(
+          135deg,
+          rgba(47, 111, 237, 0.1),
+          rgba(124, 58, 237, 0.08)
+        );
+        border: 1px solid rgba(47, 111, 237, 0.14);
+        border-radius: 18px;
+        padding: 18px;
+      }
+      .welcome {
+        display: grid;
+        gap: 10px;
+      }
+      .welcome strong {
+        font-size: 18px;
+      }
+      .welcome small {
+        color: var(--muted);
+      }
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .summary-chip {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+      .summary-chip strong {
+        display: block;
+        font-size: 20px;
+      }
+      .profile-note {
+        background: #f8fbff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+      }
+      .hero-note {
+        display: grid;
+        gap: 12px;
+      }
+      .hero-note p {
+        color: var(--muted);
+      }
+      @media (max-width: 1080px) {
+        .hero-grid,
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .checklist,
+        .requests-grid,
+        .form-grid,
+        .login-shell {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 720px) {
+        .topbar-inner {
+          align-items: flex-start;
+        }
+        .nav {
+          width: 100%;
+        }
+        .nav a {
+          flex: 1 1 auto;
+          text-align: center;
+        }
+        .section-card {
+          padding: 22px;
+        }
+        .hero-main {
+          padding: 24px;
+        }
+        .requests-head {
+          align-items: flex-start;
+        }
+        .searchbar input {
+          min-width: 100%;
+        }
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">✚</div>
+          <div>
+            Fórmula Exata Online
+            <small>Solicitações de manipulação e acompanhamento</small>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#inicio">Início</a>
+          <a href="#nova">Nova receita</a>
+          <a href="#painel">Painel</a>
+          <a href="#solicitacoes">Solicitações</a>
+          <a href="#perfil">Minha conta</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="inicio" class="hero">
+        <div class="hero-grid">
+          <article class="card hero-main">
+            <span class="eyebrow">Atendimento online</span>
+            <h1 id="greetingTitle">Olá, bem-vindo de volta.</h1>
+            <p class="muted" id="greetingText">
+              Envie sua receita, acompanhe seu orçamento e veja tudo em um só
+              lugar.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#nova">Enviar receita</a>
+              <a class="btn btn-secondary" href="#solicitacoes"
+                >Acompanhar solicitação</a
+              >
+              <button class="btn btn-soft" id="openLoginBtn" type="button">
+                Entrar
+              </button>
+            </div>
+            <div class="mini-legend">
+              <span>✓ Perfil salvo</span>
+              <span>✓ Upload com preview</span>
+              <span>✓ Histórico local</span>
+              <span>✓ Busca por CPF</span>
+            </div>
+          </article>
+
+          <aside class="hero-side">
+            <div class="status-panel">
+              <div class="status-row">
+                <div>
+                  <strong>Pronto para cadastrar receita</strong>
+                  <span class="muted">Sistema disponível agora</span>
+                </div>
+                <span class="badge ok">Online</span>
+              </div>
+              <div class="status-row">
+                <div>
+                  <strong>Último acesso</strong>
+                  <span class="muted" id="lastAccess">Nenhum acesso salvo</span>
+                </div>
+                <span class="badge info">Conta</span>
+              </div>
+              <div class="status-row">
+                <div>
+                  <strong>Notificações</strong>
+                  <span class="muted" id="notifStatus"
+                    >0 novas atualizações</span
+                  >
+                </div>
+                <span class="badge warn">Hoje</span>
+              </div>
+            </div>
+
+            <div class="floating-panel">
+              <h3>Resumo rápido</h3>
+              <div class="kpi">
+                <strong id="countTotal">0</strong
+                ><span class="muted">solicitações</span>
+              </div>
+              <div style="height: 10px"></div>
+              <div class="kpi">
+                <strong id="countPending">0</strong
+                ><span class="muted">em análise</span>
+              </div>
+              <div style="height: 10px"></div>
+              <div class="kpi">
+                <strong id="countDone">0</strong
+                ><span class="muted">concluídas</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="nova" class="section">
+        <div class="card section-card">
+          <div class="account-head">
+            <div>
+              <span class="pill">Nova solicitação</span>
+              <h2>Enviar receita para orçamento</h2>
+              <p class="muted">
+                Preencha os dados do paciente e anexe a receita para registrar o
+                atendimento.
+              </p>
+            </div>
+            <div class="avatar" id="avatarBox">G</div>
+          </div>
+
+          <div class="requests-grid" style="margin-top: 16px">
+            <form class="form panel" id="requestForm" style="padding: 18px">
+              <div class="form-grid">
+                <label
+                  >Nome completo
+                  <input
+                    type="text"
+                    id="name"
+                    placeholder="Seu nome"
+                    required
+                  />
+                </label>
+                <label
+                  >CPF
+                  <input
+                    type="text"
+                    id="cpf"
+                    placeholder="000.000.000-00"
+                    required
+                  />
+                </label>
+                <label
+                  >E-mail
+                  <input
+                    type="email"
+                    id="email"
+                    placeholder="voce@email.com"
+                    required
+                  />
+                </label>
+                <label
+                  >Telefone
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="(48) 99999-9999"
+                    required
+                  />
+                </label>
+              </div>
+
+              <div class="form-grid">
+                <label
+                  >Tipo de solicitação
+                  <select id="type" required>
+                    <option value="Orçamento de receita manipulada">
+                      Orçamento de receita manipulada
+                    </option>
+                    <option value="Revisão de fórmula">
+                      Revisão de fórmula
+                    </option>
+                    <option value="Reenvio de documento">
+                      Reenvio de documento
+                    </option>
+                  </select>
+                </label>
+                <label
+                  >Anexar receita
+                  <input type="file" id="recipeFile" accept="image/*,.pdf" />
+                </label>
+              </div>
+
+              <label
+                >Observações
+                <textarea
+                  id="notes"
+                  placeholder="Descreva a fórmula, quantidade e instruções importantes."
+                  required
+                ></textarea>
+              </label>
+
+              <div class="row-actions">
+                <button class="btn btn-primary" type="submit">
+                  Cadastrar receita
+                </button>
+                <button class="btn btn-secondary" type="reset">Limpar</button>
+              </div>
+            </form>
+
+            <div class="grid-2">
+              <div class="item">
+                <h3>Pré-visualização</h3>
+                <p class="muted">
+                  A imagem aparece aqui assim que for selecionada.
+                </p>
+                <div class="preview-box">
+                  <div id="previewPlaceholder" class="preview-placeholder">
+                    Nenhum arquivo selecionado
+                  </div>
+                  <img
+                    id="previewImage"
+                    class="preview-image"
+                    alt="Pré-visualização da receita"
+                  />
+                </div>
+              </div>
+              <div class="item">
+                <h3>Entrada rápida</h3>
+                <form class="form" id="loginForm">
+                  <label
+                    >Usuário
+                    <input
+                      type="text"
+                      id="loginName"
+                      placeholder="Nome ou e-mail"
+                    />
+                  </label>
+                  <label
+                    >Senha
+                    <input
+                      type="password"
+                      id="loginPass"
+                      placeholder="Sua senha"
+                    />
+                  </label>
+                  <div class="remember-row">
+                    <label
+                      ><input type="checkbox" id="rememberMe" /> Lembrar
+                      acesso</label
+                    >
+                    <button
+                      type="button"
+                      class="forgot-link"
+                      id="forgotBtn"
+                      style="
+                        background: none;
+                        border: 0;
+                        padding: 0;
+                        cursor: pointer;
+                      "
+                    >
+                      Esqueci minha senha
+                    </button>
+                  </div>
+                  <div class="row-actions">
+                    <button class="btn btn-primary" type="submit">
+                      Entrar
+                    </button>
+                    <button
+                      class="btn btn-secondary"
+                      type="button"
+                      id="saveAccessBtn"
+                    >
+                      Salvar acesso
+                    </button>
+                  </div>
+                </form>
+                <div
+                  class="muted-box"
+                  id="loginState"
+                  style="margin-top: 14px; display: none"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="painel" class="section">
+        <div class="card section-card">
+          <span class="pill">Painel pessoal</span>
+          <div class="account-head">
+            <div class="welcome">
+              <h2 id="welcomeName">Olá, usuário.</h2>
+              <small id="welcomeSub"
+                >Pronto para acompanhar suas solicitações.</small
+              >
+            </div>
+            <div class="summary-grid">
+              <div class="summary-chip">
+                <strong id="sumTotal">0</strong
+                ><span class="muted">solicitações</span>
+              </div>
+              <div class="summary-chip">
+                <strong id="sumAnalysis">0</strong
+                ><span class="muted">em análise</span>
+              </div>
+              <div class="summary-chip">
+                <strong id="sumDone">0</strong
+                ><span class="muted">concluídas</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="height: 16px"></div>
+
+          <div class="tabs">
+            <span class="active">Resumo</span>
+            <span>Solicitações</span>
+            <span>Mensagens</span>
+            <span>Conta</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="item">
+              <h3>Atalhos</h3>
+              <div class="chip-row">
+                <span class="chip active">Nova receita</span>
+                <span class="chip ok">Conta ativa</span>
+                <span class="chip info">Atualizações</span>
+              </div>
+              <div style="height: 10px"></div>
+              <div class="hero-note">
+                <div class="hero-banner">
+                  <strong>Pronto para cadastrar receita</strong>
+                  <p>
+                    Envie sua receita e acompanhe o retorno sem precisar ir até
+                    a farmácia.
+                  </p>
+                </div>
+                <div class="hero-banner">
+                  <strong>Histórico salvo neste navegador</strong>
+                  <p>
+                    Os dados ficam armazenados localmente para a demonstração do
+                    sistema.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <h3>Últimas movimentações</h3>
+              <div class="timeline" id="activityFeed"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="solicitacoes" class="section">
+        <div class="card section-card">
+          <div class="requests-head">
+            <div>
+              <span class="pill">Solicitações</span>
+              <h2>Minhas solicitações</h2>
+              <p class="muted">
+                Busque pelo nome, CPF, e-mail ou filtre pelo status.
+              </p>
+            </div>
+            <div class="searchbar">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Buscar solicitação"
+              />
+              <select id="statusFilter">
+                <option value="all">Todas</option>
+                <option value="Em análise">Em análise</option>
+                <option value="Orçamento enviado">Orçamento enviado</option>
+                <option value="Concluído">Concluído</option>
+              </select>
+            </div>
+          </div>
+          <div class="request-list" id="requestList"></div>
+        </div>
+      </section>
+
+      <section id="perfil" class="section">
+        <div class="card section-card">
+          <span class="pill">Minha conta</span>
+          <h2>Dados do usuário</h2>
+          <div class="grid-2">
+            <div class="item">
+              <h3>Perfil</h3>
+              <form class="form" id="profileForm">
+                <label
+                  >Nome
+                  <input type="text" id="profileName" placeholder="Seu nome" />
+                </label>
+                <label
+                  >E-mail
+                  <input
+                    type="email"
+                    id="profileEmail"
+                    placeholder="seu@email.com"
+                  />
+                </label>
+                <label
+                  >Telefone
+                  <input
+                    type="tel"
+                    id="profilePhone"
+                    placeholder="(48) 99999-9999"
+                  />
+                </label>
+                <div class="row-actions">
+                  <button class="btn btn-primary" type="submit">
+                    Salvar alterações
+                  </button>
+                  <button
+                    class="btn btn-secondary"
+                    type="button"
+                    id="clearProfileBtn"
+                  >
+                    Limpar
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="item">
+              <h3>Ajuda rápida</h3>
+              <div class="faq">
+                <details>
+                  <summary>Como recuperar acesso?</summary>
+                  <p>
+                    Clique em "Esqueci minha senha", informe seu e-mail e receba
+                    instruções simuladas na tela.
+                  </p>
+                </details>
+                <details>
+                  <summary>O que acontece quando envio uma receita?</summary>
+                  <p>
+                    A solicitação é salva neste navegador e passa a aparecer na
+                    lista de acompanhamento.
+                  </p>
+                </details>
+                <details>
+                  <summary>Posso excluir uma solicitação?</summary>
+                  <p>
+                    Sim. Na lista, use o botão de exclusão para remover um
+                    registro salvo.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="card section-card">
+          <strong>Fórmula Exata Online</strong>
+          <p class="muted">
+            Portal visual com funcionalidades locais para apresentação e
+            demonstração.
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <div class="modal" id="forgotModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <h3>Recuperação de acesso</h3>
+            <p class="muted">
+              Digite seu e-mail cadastrado para receber instruções.
+            </p>
+          </div>
+          <button class="close" type="button" id="closeForgot">×</button>
+        </div>
+        <form class="form" id="forgotForm">
+          <label
+            >E-mail
+            <input type="email" id="forgotEmail" placeholder="seu@email.com" />
+          </label>
+          <div class="row-actions">
+            <button class="btn btn-primary" type="submit">
+              Enviar instruções
+            </button>
+            <button class="btn btn-secondary" type="button" id="cancelForgot">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const STORAGE_KEY = "formulaExataRequests";
+      const LOGIN_KEY = "formulaExataLogin";
+      const PROFILE_KEY = "formulaExataProfile";
+
+      const initialRequests = [
+        {
+          id: "1024",
+          name: "Maria Silva",
+          cpf: "123.456.789-00",
+          email: "maria@email.com",
+          phone: "(48) 99999-1001",
+          type: "Orçamento de receita manipulada",
+          notes: "Receita com 3 itens e observação para manipulação noturna.",
+          status: "Em análise",
+          createdAt: "Hoje, 09:20",
+        },
+        {
+          id: "1023",
+          name: "João Pereira",
+          cpf: "222.333.444-55",
+          email: "joao@email.com",
+          phone: "(48) 99999-1002",
+          type: "Revisão de fórmula",
+          notes:
+            "Cliente pediu ajuste de dosagem e revisão do prazo de preparo.",
+          status: "Orçamento enviado",
+          createdAt: "Ontem, 15:40",
+        },
+        {
+          id: "1022",
+          name: "Carla Souza",
+          cpf: "987.654.321-00",
+          email: "carla@email.com",
+          phone: "(48) 99999-1003",
+          type: "Reenvio de documento",
+          notes: "Reenvio da receita com arquivo corrigido.",
+          status: "Concluído",
+          createdAt: "Ontem, 11:05",
+        },
+      ];
+
+      const el = {
+        requestForm: document.getElementById("requestForm"),
+        requestList: document.getElementById("requestList"),
+        searchInput: document.getElementById("searchInput"),
+        statusFilter: document.getElementById("statusFilter"),
+        countTotal: document.getElementById("countTotal"),
+        countPending: document.getElementById("countPending"),
+        countDone: document.getElementById("countDone"),
+        sumTotal: document.getElementById("sumTotal"),
+        sumAnalysis: document.getElementById("sumAnalysis"),
+        sumDone: document.getElementById("sumDone"),
+        name: document.getElementById("name"),
+        cpf: document.getElementById("cpf"),
+        email: document.getElementById("email"),
+        phone: document.getElementById("phone"),
+        type: document.getElementById("type"),
+        notes: document.getElementById("notes"),
+        recipeFile: document.getElementById("recipeFile"),
+        previewImage: document.getElementById("previewImage"),
+        previewPlaceholder: document.getElementById("previewPlaceholder"),
+        loginForm: document.getElementById("loginForm"),
+        loginName: document.getElementById("loginName"),
+        loginPass: document.getElementById("loginPass"),
+        rememberMe: document.getElementById("rememberMe"),
+        saveAccessBtn: document.getElementById("saveAccessBtn"),
+        loginState: document.getElementById("loginState"),
+        forgotModal: document.getElementById("forgotModal"),
+        forgotBtn: document.getElementById("forgotBtn"),
+        forgotForm: document.getElementById("forgotForm"),
+        forgotEmail: document.getElementById("forgotEmail"),
+        closeForgot: document.getElementById("closeForgot"),
+        cancelForgot: document.getElementById("cancelForgot"),
+        openLoginBtn: document.getElementById("openLoginBtn"),
+        lastAccess: document.getElementById("lastAccess"),
+        notifStatus: document.getElementById("notifStatus"),
+        toast: document.getElementById("toast"),
+        greetingTitle: document.getElementById("greetingTitle"),
+        greetingText: document.getElementById("greetingText"),
+        welcomeName: document.getElementById("welcomeName"),
+        welcomeSub: document.getElementById("welcomeSub"),
+        avatarBox: document.getElementById("avatarBox"),
+        profileForm: document.getElementById("profileForm"),
+        profileName: document.getElementById("profileName"),
+        profileEmail: document.getElementById("profileEmail"),
+        profilePhone: document.getElementById("profilePhone"),
+        clearProfileBtn: document.getElementById("clearProfileBtn"),
+        activityFeed: document.getElementById("activityFeed"),
+      };
+
+      function toast(message) {
+        el.toast.textContent = message;
+        el.toast.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(
+          () => el.toast.classList.remove("show"),
+          2400,
+        );
+      }
+
+      function loadRequests() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initialRequests));
+          return [...initialRequests];
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [...initialRequests];
+        } catch {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initialRequests));
+          return [...initialRequests];
+        }
+      }
+
+      function saveRequests(requests) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
+        renderRequests();
+        updateStats();
+        renderActivity();
+      }
+
+      function getRequests() {
+        return loadRequests();
+      }
+
+      function makeId() {
+        return String(Math.floor(1000 + Math.random() * 9000));
+      }
+
+      function cycleStatus(current) {
+        const order = ["Em análise", "Orçamento enviado", "Concluído"];
+        const idx = order.indexOf(current);
+        return order[(idx + 1) % order.length];
+      }
+
+      function statusClass(status) {
+        if (status === "Concluído") return "ok";
+        if (status === "Orçamento enviado") return "warn";
+        return "info";
+      }
+
+      function getGreeting() {
+        const hour = new Date().getHours();
+        if (hour < 12) return "Bom dia";
+        if (hour < 18) return "Boa tarde";
+        return "Boa noite";
+      }
+
+      function getDisplayName() {
+        const savedLogin = readJSON(LOGIN_KEY);
+        const savedProfile = readJSON(PROFILE_KEY);
+        return savedProfile?.name || savedLogin?.name || "usuário";
+      }
+
+      function readJSON(key) {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        try {
+          return JSON.parse(raw);
+        } catch {
+          return null;
+        }
+      }
+
+      function setCurrentPerson(name) {
+        const display = name && name.trim() ? name.trim() : "usuário";
+        const first = display.split(" ")[0] || display;
+        el.greetingTitle.textContent = `${getGreeting()}, ${first}.`;
+        el.greetingText.textContent =
+          "Tudo pronto para cadastrar novas receitas e acompanhar os pedidos.";
+        el.welcomeName.textContent = `Olá, ${first}.`;
+        el.welcomeSub.textContent =
+          "Bem-vindo de volta ao portal da Fórmula Exata.";
+        el.avatarBox.textContent = first.charAt(0).toUpperCase();
+      }
+
+      function updateLastAccessText() {
+        const savedLogin = readJSON(LOGIN_KEY);
+        if (savedLogin?.time) {
+          el.lastAccess.textContent = savedLogin.time;
+        } else {
+          el.lastAccess.textContent = "Nenhum acesso salvo";
+        }
+      }
+
+      function formatCard(request) {
+        const cls = statusClass(request.status);
+        return `
+        <article class="request-card" data-status="${request.status}" data-text="${(request.name + " " + request.cpf + " " + request.email + " " + request.phone + " " + request.type + " " + request.notes).toLowerCase()}">
+          <div class="request-top">
+            <div class="request-meta">
+              <strong>#${request.id} — ${request.name}</strong>
+              <span class="muted">${request.email} • ${request.phone}</span>
+            </div>
+            <span class="badge ${cls}">${request.status}</span>
+          </div>
+          <div class="grid-3" style="grid-template-columns: 1.1fr .9fr .9fr;">
+            <div class="item"><strong>CPF</strong><div class="muted">${request.cpf}</div></div>
+            <div class="item"><strong>Tipo</strong><div class="muted">${request.type}</div></div>
+            <div class="item"><strong>Recebido em</strong><div class="muted">${request.createdAt}</div></div>
+          </div>
+          <div class="item">
+            <strong>Observações</strong>
+            <div class="muted">${request.notes}</div>
+          </div>
+          <div class="request-actions">
+            <button class="btn btn-secondary" data-action="cycle" data-id="${request.id}">Alterar status</button>
+            <button class="btn btn-soft" data-action="copy" data-id="${request.id}">Copiar CPF</button>
+            <button class="btn btn-danger" data-action="remove" data-id="${request.id}">Excluir</button>
+          </div>
+        </article>
+      `;
+      }
+
+      function renderRequests() {
+        const requests = getRequests();
+        const search = el.searchInput.value.trim().toLowerCase();
+        const filter = el.statusFilter.value;
+
+        const filtered = requests.filter((r) => {
+          const haystack = [r.name, r.cpf, r.email, r.phone, r.type, r.notes]
+            .join(" ")
+            .toLowerCase();
+          const matchesSearch = !search || haystack.includes(search);
+          const matchesFilter = filter === "all" || r.status === filter;
+          return matchesSearch && matchesFilter;
+        });
+
+        el.requestList.innerHTML = filtered.length
+          ? filtered.map(formatCard).join("")
+          : `<div class="muted-box">Nenhuma solicitação encontrada com esse filtro.</div>`;
+
+        updateStats();
+      }
+
+      function updateStats() {
+        const requests = getRequests();
+        const total = requests.length;
+        const analysis = requests.filter(
+          (r) => r.status === "Em análise",
+        ).length;
+        const done = requests.filter((r) => r.status === "Concluído").length;
+
+        el.countTotal.textContent = total;
+        el.countPending.textContent = analysis;
+        el.countDone.textContent = done;
+        el.sumTotal.textContent = total;
+        el.sumAnalysis.textContent = analysis;
+        el.sumDone.textContent = done;
+        el.notifStatus.textContent = `${analysis} em análise e ${done} concluídas`;
+      }
+
+      function renderActivity() {
+        const requests = getRequests().slice(0, 3);
+        el.activityFeed.innerHTML = requests
+          .map(
+            (r) => `
+        <div class="timeline-item">
+          <div><strong>#${r.id}</strong><span class="muted">${r.createdAt}</span></div>
+          <div>
+            <strong>${r.name}</strong>
+            <p class="muted">${r.status} • ${r.type}</p>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function showLoginState(text, type = "info") {
+        el.loginState.style.display = "block";
+        el.loginState.className = `muted-box ${type}`;
+        el.loginState.innerHTML = text;
+      }
+
+      function openForgot(email = "") {
+        el.forgotEmail.value = email;
+        el.forgotModal.classList.add("show");
+        el.forgotModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeForgot() {
+        el.forgotModal.classList.remove("show");
+        el.forgotModal.setAttribute("aria-hidden", "true");
+      }
+
+      function findRequestByCpf(cpf) {
+        const normalized = cpf.replace(/\D/g, "");
+        const requests = getRequests().filter(
+          (r) => r.cpf.replace(/\D/g, "") === normalized,
+        );
+        if (!requests.length) {
+          toast("Nenhuma solicitação encontrada para esse CPF.");
+          return;
+        }
+        document
+          .querySelector("#solicitacoes")
+          .scrollIntoView({ behavior: "smooth" });
+        el.statusFilter.value = "all";
+        el.searchInput.value = cpf;
+        renderRequests();
+      }
+
+      el.recipeFile.addEventListener("change", () => {
+        const file = el.recipeFile.files[0];
+        if (!file) {
+          el.previewImage.style.display = "none";
+          el.previewImage.removeAttribute("src");
+          el.previewPlaceholder.style.display = "block";
+          el.previewPlaceholder.textContent = "Nenhum arquivo selecionado";
+          return;
+        }
+
+        if (file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            el.previewImage.src = e.target.result;
+            el.previewImage.style.display = "block";
+            el.previewPlaceholder.style.display = "none";
+          };
+          reader.readAsDataURL(file);
+        } else {
+          el.previewImage.style.display = "none";
+          el.previewImage.removeAttribute("src");
+          el.previewPlaceholder.style.display = "block";
+          el.previewPlaceholder.innerHTML = `Arquivo anexado:<br><strong>${file.name}</strong>`;
+        }
+      });
+
+      el.requestForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const request = {
+          id: makeId(),
+          name: el.name.value.trim(),
+          cpf: el.cpf.value.trim(),
+          email: el.email.value.trim(),
+          phone: el.phone.value.trim(),
+          type: el.type.value,
+          notes: el.notes.value.trim(),
+          status: "Em análise",
+          createdAt: new Date().toLocaleString("pt-BR", {
+            dateStyle: "short",
+            timeStyle: "short",
+          }),
+        };
+
+        if (
+          !request.name ||
+          !request.cpf ||
+          !request.email ||
+          !request.phone ||
+          !request.notes
+        ) {
+          toast("Preencha todos os campos obrigatórios.");
+          return;
+        }
+
+        const requests = getRequests();
+        requests.unshift(request);
+        saveRequests(requests);
+        e.target.reset();
+        el.previewImage.style.display = "none";
+        el.previewImage.removeAttribute("src");
+        el.previewPlaceholder.style.display = "block";
+        el.previewPlaceholder.textContent = "Nenhum arquivo selecionado";
+        toast("Receita cadastrada com sucesso.");
+        document
+          .querySelector("#solicitacoes")
+          .scrollIntoView({ behavior: "smooth" });
+      });
+
+      el.loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = el.loginName.value.trim();
+        if (!name) {
+          toast("Digite seu nome ou e-mail para entrar.");
+          return;
+        }
+        const payload = {
+          name,
+          time: new Date().toLocaleString("pt-BR", {
+            dateStyle: "short",
+            timeStyle: "short",
+          }),
+        };
+        if (el.rememberMe.checked)
+          localStorage.setItem(LOGIN_KEY, JSON.stringify(payload));
+        showLoginState(`Bem-vindo, <strong>${name}</strong>.`, "info");
+        setCurrentPerson(name);
+        updateLastAccessText();
+        toast("Acesso realizado.");
+      });
+
+      el.saveAccessBtn.addEventListener("click", () => {
+        const name = el.loginName.value.trim();
+        if (!name) {
+          toast("Digite seu nome ou e-mail para salvar o acesso.");
+          return;
+        }
+        const payload = {
+          name,
+          time: new Date().toLocaleString("pt-BR", {
+            dateStyle: "short",
+            timeStyle: "short",
+          }),
+        };
+        localStorage.setItem(LOGIN_KEY, JSON.stringify(payload));
+        showLoginState(`Acesso salvo para <strong>${name}</strong>.`, "ok");
+        setCurrentPerson(name);
+        updateLastAccessText();
+        toast("Acesso salvo neste navegador.");
+      });
+
+      el.searchInput.addEventListener("input", renderRequests);
+      el.statusFilter.addEventListener("change", renderRequests);
+
+      el.requestList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const requests = getRequests();
+        const index = requests.findIndex((r) => r.id === id);
+        if (index === -1) return;
+
+        if (action === "cycle") {
+          requests[index].status = cycleStatus(requests[index].status);
+          saveRequests(requests);
+          toast(`Status de #${id} atualizado.`);
+        }
+
+        if (action === "copy") {
+          navigator.clipboard?.writeText(requests[index].cpf);
+          toast("CPF copiado.");
+        }
+
+        if (action === "remove") {
+          requests.splice(index, 1);
+          saveRequests(requests);
+          toast(`Solicitação #${id} removida.`);
+        }
+      });
+
+      el.forgotBtn.addEventListener("click", () =>
+        openForgot(el.loginName.value.trim()),
+      );
+      el.openLoginBtn.addEventListener("click", () =>
+        document.querySelector("#nova").scrollIntoView({ behavior: "smooth" }),
+      );
+      el.closeForgot.addEventListener("click", closeForgot);
+      el.cancelForgot.addEventListener("click", closeForgot);
+      el.forgotModal.addEventListener("click", (e) => {
+        if (e.target === el.forgotModal) closeForgot();
+      });
+
+      el.forgotForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!el.forgotEmail.value.trim()) {
+          toast("Digite um e-mail para recuperação.");
+          return;
+        }
+        closeForgot();
+        toast("Instruções enviadas para o e-mail informado.");
+      });
+
+      el.profileForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const profile = {
+          name: el.profileName.value.trim(),
+          email: el.profileEmail.value.trim(),
+          phone: el.profilePhone.value.trim(),
+        };
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+        setCurrentPerson(profile.name || getDisplayName());
+        toast("Dados da conta salvos.");
+      });
+
+      el.clearProfileBtn.addEventListener("click", () => {
+        el.profileForm.reset();
+        toast("Campos limpos.");
+      });
+
+      function bootstrap() {
+        let savedLogin = readJSON(LOGIN_KEY);
+        let savedProfile = readJSON(PROFILE_KEY);
+
+        if (!savedLogin) {
+          const fallback = { name: "usuário", time: "" };
+          savedLogin = fallback;
+        }
+        if (savedLogin?.name) {
+          el.loginName.value = savedLogin.name;
+          el.rememberMe.checked = true;
+        }
+
+        if (savedProfile) {
+          el.profileName.value = savedProfile.name || "";
+          el.profileEmail.value = savedProfile.email || "";
+          el.profilePhone.value = savedProfile.phone || "";
+        }
+
+        setCurrentPerson(savedProfile?.name || savedLogin?.name || "usuário");
+        updateLastAccessText();
+        renderRequests();
+        renderActivity();
+        updateStats();
+      }
+
+      bootstrap();
+    </script>
+  </body>
+</html>
